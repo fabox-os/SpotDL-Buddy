@@ -12,6 +12,10 @@
 Paste a Spotify link or search for a song. SpotDL Buddy reads its details from Spotify, finds the audio on YouTube,
 and saves it with cover art, tags and lyrics. No audio is downloaded from Spotify, and no web server is run.
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="SpotDL Buddy searching for songs, with 71 results listed" width="800">
+</p>
+
 ## Features
 
 - Songs, albums, playlists and artists from Spotify links, or plain text search with Spotify and YouTube results

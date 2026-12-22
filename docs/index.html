@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpotDL Buddy — Your Music. Your Buddy.</title>
+<meta name="description" content="SpotDL Buddy downloads your Spotify songs and playlists from YouTube with cover art, tags and lyrics. A free, open source Rust port of spotDL for Linux, Windows and macOS.">
+<meta property="og:title" content="SpotDL Buddy — Your Music. Your Buddy.">
+<meta property="og:description" content="Paste a Spotify link, get the song with cover art, tags and lyrics. For Linux, Windows and macOS.">
+<meta property="og:image" content="https://fabox-os.github.io/SpotDL-Buddy/screenshots/search.webp">
+<meta name="theme-color" content="#16162e">
+<link rel="icon" href="logo.png">
+<style>
+:root{color-scheme:dark;--bg:#16162e;--panel:#202040;--line:#3d3c64;--text:#f4f3ff;--dim:#b7b6d3;--accent:#a87cff;--accent2:#c3a6ff;--glow:#945cf0;--deep:#5c5cd8;--green:#4fd1a5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(22,22,46,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.logo{font-weight:700;display:flex;gap:8px;align-items:center;margin-right:auto}
+.logo img{border-radius:7px}
+.hero-logo{width:144px;height:144px;filter:drop-shadow(0 10px 40px rgba(148,92,240,.55))}
+nav a.l{color:var(--dim);font-size:14px}nav a.l:hover{color:var(--text)}
+.btn{display:inline-flex;vertical-align:middle;box-sizing:border-box;min-height:44px;line-height:20px;gap:8px;align-items:center;padding:10px 18px;border-radius:9px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#130a26}.btn.p:hover{background:var(--accent2)}
+.btn:hover{border-color:#5b4a96}
+.hero{text-align:center;padding:84px 0 40px;background:radial-gradient(ellipse at 50% 0,#3a2a72 0,transparent 62%)}
+.badge{display:inline-flex;gap:10px;align-items:center;font-size:13px;color:var(--dim);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px}
+.badge b{background:#36315e;color:var(--accent);padding:1px 8px;border-radius:5px;font-size:11px;letter-spacing:.06em}
+h1{font-size:clamp(44px,8vw,84px);line-height:1.02;margin:26px 0 20px;letter-spacing:-.03em}
+h1 span{display:block;background:linear-gradient(90deg,#d8c6ff,#a87cff 55%,#6f6fe8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:660px;margin:0 auto 30px;color:var(--dim);font-size:18px}.lead b{color:var(--text)}
+.eq{display:flex;gap:4px;justify-content:center;align-items:center;height:34px;margin:0 0 6px}
+.eq i{display:block;width:3px;border-radius:2px;background:linear-gradient(var(--accent2),var(--deep));height:8px;animation:eq 1.2s ease-in-out infinite}
+.eq i:nth-child(3n){animation-delay:-.4s}.eq i:nth-child(3n+1){animation-delay:-.8s}.eq i:nth-child(4n){animation-duration:1.6s}
+@keyframes eq{0%,100%{height:6px}50%{height:30px}}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:16px}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:26px 0 0;color:var(--dim);font-size:13px}
+.chips span:before{content:"• ";color:var(--accent)}
+.shot{margin:48px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(148,92,240,.16)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--dim);max-width:660px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--dim);font-size:15px}
+.card em{font-style:normal;color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.two img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.cap{color:var(--dim);font-size:14px;margin:8px 0 0;text-align:center}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+code{background:#2a2850;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:14px}
+pre{background:#14142a;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#e4dcff;margin:0;white-space:pre-wrap;word-break:break-word;scrollbar-color:#5b4a96 transparent}
+.dc{display:flex;flex-direction:column;gap:12px}.dc .row{display:flex;gap:10px;flex-wrap:wrap}
+.warn{max-width:760px;margin:26px auto 0;padding:14px 18px;border:1px solid #4a3c85;background:#1d1b3a;border-radius:10px;color:#d9d0ff;text-align:left;font-size:14px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps .card{counter-increment:s;position:relative;padding-top:46px}
+.steps .card:before{content:counter(s);position:absolute;top:14px;left:20px;width:24px;height:24px;border-radius:50%;background:#36315e;color:var(--accent);font-weight:700;font-size:13px;display:grid;place-items:center}
+.lim{max-width:760px;margin:0 0 24px;padding:0;list-style:none}
+.lim li{padding:6px 0 6px 28px;position:relative;color:var(--dim);font-size:15px}
+.lim li:before{content:"✗";position:absolute;left:0;color:#ff6b6b;font-weight:700}
+.eyebrow{color:var(--accent);letter-spacing:.2em;font-size:12px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.big{font-size:clamp(34px,5vw,56px)!important;margin-bottom:12px!important}
+.ic{width:22px;height:22px;flex:none;vertical-align:-4px;margin-right:10px}
+.card h3{display:flex;align-items:center}
+.hot{border-color:#8a63e0;box-shadow:0 0 0 1px rgba(176,142,255,.15) inset}
+.two-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two-btn .btn,.one-btn .btn{justify-content:center}
+.mini{font-size:12.5px;color:var(--dim);line-height:1.9}.mini a{color:var(--accent);text-decoration:none}.mini a:hover{text-decoration:underline}
+pre .d{color:var(--accent)}
+.dc{justify-content:flex-start}.dc pre{margin-top:auto}
+.warn{display:flex;gap:12px;align-items:flex-start}.warn .ic{margin:2px 0 0;color:var(--accent)}.warn a{color:var(--accent);text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:13px}
+footer p{margin:6px 0;max-width:780px}.frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.flinks{display:flex;gap:22px;flex-wrap:wrap}.flinks a:hover{color:var(--text)}.fine{margin-top:22px!important;font-size:12px;opacity:.8}
+@media(max-width:760px){nav a.l{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.png" alt="" width="28" height="28">SpotDL Buddy</a>
+  <a class="l" href="#features">Features</a><a class="l" href="#screens">Screenshot</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#light">Under the hood</a><a class="l" href="#status">Status</a>
+  <a class="l" href="https://github.com/fabox-os/SpotDL-Buddy">GitHub</a>
+  <a class="btn p" href="#download">Download</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <img class="hero-logo" src="logo-512.png" alt="SpotDL Buddy icon: a blob wearing headphones"><br><br>
+  <div class="badge"><b>v0.1.0</b> Open source · GPL-3.0 · Linux, Windows &amp; macOS</div>
+  <h1>Your Music.<span>Your Buddy.</span></h1>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="lead">SpotDL Buddy is a <b>friendly music downloader</b> written in Rust. Paste a Spotify link or search for a song, and it finds it on YouTube and saves it with <b>cover art, tags and lyrics</b>. No API key needed.</p>
+  <div class="cta">
+    <a class="btn p" href="#download">⬇ Download SpotDL Buddy</a>
+    <a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy">★ View on GitHub</a>
+  </div>
+  <div class="chips"><span>Linux, Windows &amp; macOS</span><span>Rust core</span><span>10 languages</span><span>Free &amp; open source</span></div>
+  <div class="shot" id="screens"><img src="screenshots/search.webp" alt="SpotDL Buddy listing 71 songs for a search, each with play, favourite and download buttons" width="1337" height="1053"></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <p class="sub">What spotDL does on the command line, with a window you can just use.</p>
+  <div class="grid">
+    <div class="card"><em>Links</em><h3>Paste a Spotify link</h3><p>Songs, albums, playlists and artists. SpotDL Buddy reads the details and finds each song for you.</p></div>
+    <div class="card"><em>Search</em><h3>Spotify and YouTube together</h3><p>Type a name and get Spotify matches first, then YouTube songs and videos that are not among them.</p></div>
+    <div class="card"><em>Keys</em><h3>No API key needed</h3><p>Spotify details come from its web player. Your own key can be used with the official API if you prefer.</p></div>
+    <div class="card"><em>Formats</em><h3>Six audio formats</h3><p>MP3, FLAC, OGG, Opus, M4A and WAV, with the bitrate you choose.</p></div>
+    <div class="card"><em>Tags</em><h3>Files that look right</h3><p>Title, artist, album, track number, date and cover art are written into every file.</p></div>
+    <div class="card"><em>Lyrics</em><h3>Lyrics included</h3><p>Plain or synced lyrics, with optional .lrc files next to your music.</p></div>
+    <div class="card"><em>Listen</em><h3>Play before you download</h3><p>Hear a song straight from the results, and keep the ones you like as favourites.</p></div>
+    <div class="card"><em>Sync</em><h3>Folders that follow playlists</h3><p>Save a list to a .spotdl file and sync it later: new songs arrive, removed ones can be deleted.</p></div>
+    <div class="card"><em>Library</em><h3>Fix your own files</h3><p>Update the metadata of audio files you already have, and write M3U playlists.</p></div>
+    <div class="card"><em>Languages</em><h3>Ten languages</h3><p>English, Português, Español, Français, Nederlands, Norsk, 中文, 日本語, 한국어 and Русский.</p></div>
+    <div class="card"><em>Command line</em><h3>Scriptable too</h3><p>The download, save, sync, meta and url operations work from a terminal.</p></div>
+    <div class="card"><em>Sources</em><h3>Pick your audio source</h3><p>YouTube Music by default, or YouTube, SoundCloud, Bandcamp and Piped.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Spotify tells SpotDL Buddy what the song is. YouTube supplies the sound.</p>
+  <div class="steps">
+    <div class="card"><h3>Paste or search</h3><p>Give it a Spotify link, a song name or a YouTube link.</p></div>
+    <div class="card"><h3>Match</h3><p>It looks for the same song on YouTube Music, comparing title, artists, album and length.</p></div>
+    <div class="card"><h3>Download</h3><p>yt-dlp fetches the audio and FFmpeg turns it into the format you chose. No audio comes from Spotify.</p></div>
+    <div class="card"><h3>Tag and keep</h3><p>Cover art, tags and lyrics are added, and the file lands in your music folder.</p></div>
+  </div>
+</div></section>
+
+<section id="light"><div class="wrap">
+  <h2>Under the hood</h2>
+  <p class="sub">A Rust port of <a href="https://github.com/spotDL/spotify-downloader"><u>spotDL</u></a>, the Python downloader.</p>
+  <div class="grid">
+    <div class="card"><h3>Native, not a web page</h3><p>Written in Rust. Linux and Windows use an egui window, macOS a SwiftUI one. No Electron and no web view.</p></div>
+    <div class="card"><h3>No web server</h3><p>Nothing listens on your computer. The one exception is Spotify sign-in, only while you sign in.</p></div>
+    <div class="card"><h3>Downloads in parallel</h3><p>Several songs are fetched at once, with progress for each.</p></div>
+    <div class="card"><h3>Your settings stay local</h3><p>Settings and favourites are plain files in your own folder.</p></div>
+  </div>
+</div></section>
+
+<section id="status"><div class="wrap">
+  <h2>Honest status</h2>
+  <p class="sub">This is version 0.1.0. Linux is where it has been used most. The Windows and macOS builds start in automated checks but have had little hands-on testing.</p>
+  <ul class="lim">
+    <li>The programs are not code signed, so Windows and macOS warn before the first start</li>
+    <li>yt-dlp and FFmpeg have to be installed separately</li>
+    <li>Spotify can change its web player at any time; the app then falls back to less detailed public pages</li>
+    <li>An artist link only covers the releases on the artist's main Spotify page</li>
+    <li>Playlist search and your own library need the official Spotify API</li>
+  </ul>
+  <a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/blob/main/CHANGELOG.md">Changelog</a>
+  <a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/issues">Report an issue</a>
+</div></section>
+
+<section id="download"><div class="wrap" style="text-align:center">
+  <p class="eyebrow">DOWNLOAD</p>
+  <h2 class="big">Get SpotDL Buddy.</h2>
+  <p class="sub" style="margin:0 auto 40px">Free and open source under the GPL. Install yt-dlp and FFmpeg as shown, then open the app.</p>
+  <div class="dl" style="text-align:left">
+    <div class="card dc hot">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 9l3 2-3 2M12 14h4M8 21h8"/></svg>Linux</h3>
+      <p>AppImage, .deb and .rpm for x86_64. The AppImage needs no installation.</p>
+      <div class="one-btn"><a class="btn p" href="https://github.com/fabox-os/SpotDL-Buddy/releases/download/0.1.0/spotdl-buddy-0.1.0-linux-x86_64.AppImage">AppImage</a></div>
+      <div class="mini">Also: <a href="https://github.com/fabox-os/SpotDL-Buddy/releases/download/0.1.0/spotdl-buddy-0.1.0-linux-amd64.deb">.deb</a> · <a href="https://github.com/fabox-os/SpotDL-Buddy/releases/download/0.1.0/spotdl-buddy-0.1.0-linux-x86_64.rpm">.rpm</a></div>
+      <pre><span class="d">$</span> chmod +x spotdl-buddy-*.AppImage
+<span class="d">$</span> ./spotdl-buddy-*.AppImage</pre></div>
+    <div class="card dc">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.900zM14.200 5.600c.6-.8 1.100-1.800.9-2.900-.9 0-2 .6-2.600 1.400-.6.700-1.100 1.800-.9 2.800 1 .1 2-.5 2.600-1.300z"/></svg>macOS</h3>
+      <p>One universal app for Apple silicon and Intel, macOS 13 or newer. It is not notarized: clear the quarantine before the first launch.</p>
+      <div class="one-btn"><a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/releases/download/0.1.0/spotdl-buddy-0.1.0-macos-universal.dmg">Universal (.dmg)</a></div>
+      <pre><span class="d">$</span> brew install yt-dlp ffmpeg deno
+<span class="d">$</span> xattr -dr com.apple.quarantine \
+  "/Applications/SpotDL Buddy.app"</pre></div>
+    <div class="card dc">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.500 4.500v6.500H3zM11.500 4.400 21 3v8h-9.500zM3 12.500h7.500V19L3 18zM11.500 12.500H21V21l-9.500-1.300z"/></svg>Windows</h3>
+      <p>64-bit Windows 10 and 11. Unzip and run SpotDL Buddy.exe. If SmartScreen warns, choose More info, then Run anyway.</p>
+      <div class="one-btn"><a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/releases/download/0.1.0/spotdl-buddy-0.1.0-windows-x64.zip">Windows (.zip)</a></div>
+      <pre><span class="d">&gt;</span> winget install yt-dlp.yt-dlp Gyan.FFmpeg DenoLand.Deno</pre></div>
+    <div class="card dc">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>From source</h3>
+      <p>Rust stable, with yt-dlp and FFmpeg on your PATH. The README has the full guide.</p>
+      <div class="one-btn"><a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy#build-and-run">Build instructions →</a></div>
+      <pre><span class="d">$</span> git clone https://github.com/fabox-os/SpotDL-Buddy
+<span class="d">$</span> cargo run --release</pre></div>
+  </div>
+  <div class="warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3zM12 10v5M12 18v.5"/></svg><span>Download only music you have the right to download. All packages and their checksums are on the <a href="https://github.com/fabox-os/SpotDL-Buddy/releases/latest">Releases page</a>.</span></div>
+</div></section>
+
+<section><div class="wrap" style="text-align:center">
+  <p class="eyebrow">OPEN SOURCE</p>
+  <h2 class="big">Built in the open.</h2>
+  <p class="sub" style="margin:0 auto 28px">Issues and pull requests are welcome.</p>
+  <div class="cta">
+    <a class="btn p" href="https://github.com/fabox-os/SpotDL-Buddy">Star on GitHub</a>
+    <a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/issues">Report an issue</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="frow">
+    <div><a class="logo" href="#top"><img src="logo.png" alt="" width="28" height="28">SpotDL Buddy</a>
+      <p>Free and open source software, GPL-3.0. A port of spotDL, which is MIT licensed.</p></div>
+    <div class="flinks"><a href="https://github.com/fabox-os/SpotDL-Buddy">GitHub</a><a href="https://github.com/fabox-os/SpotDL-Buddy/releases">Releases</a><a href="https://github.com/fabox-os/SpotDL-Buddy/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/fabox-os/SpotDL-Buddy/blob/main/LICENSE">Licence</a></div>
+  </div>
+  <p class="fine">SpotDL Buddy is an independent project. It is not affiliated with, sponsored by or endorsed by Spotify or YouTube. Their names and trademarks belong to their owners and are used only to say which services SpotDL Buddy works with.</p>
+</div></footer>
+</body>
+</html>
