@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p dist
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          desktop-file-validate packaging/spotdl-buddy.desktop
+          desktop-file-validate packaging/io.github.fabox_os.SpotDLBuddy.desktop
           cargo deb --no-build -o "dist/spotdl-buddy-$version-linux-amd64.deb"
           cargo generate-rpm -o "dist/spotdl-buddy-$version-linux-x86_64.rpm"
       - name: AppImage

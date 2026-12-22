@@ -13,7 +13,7 @@
     YouTube, and saves it with cover art, tags and lyrics.</p>
     <p>It is a Rust port of spotDL with a native window and a command line.</p>
   </description>
-  <launchable type="desktop-id">spotdl-buddy.desktop</launchable>
+  <launchable type="desktop-id">io.github.fabox_os.SpotDLBuddy.desktop</launchable>
   <url type="homepage">https://github.com/fabox-os/SpotDL-Buddy</url>
   <url type="bugtracker">https://github.com/fabox-os/SpotDL-Buddy/issues</url>
   <provides>

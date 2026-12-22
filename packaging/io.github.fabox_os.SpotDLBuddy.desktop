@@ -4,6 +4,6 @@ Name=SpotDL Buddy
 Comment=Download your music
 Exec=spotdl-buddy gui
 Icon=spotdl-buddy
-StartupWMClass=spotdl-buddy
+StartupWMClass=io.github.fabox_os.SpotDLBuddy
 Categories=AudioVideo;Audio;
 Terminal=false

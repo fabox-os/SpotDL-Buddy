@@ -1002,7 +1002,7 @@ pub fn run(settings: Settings) -> Result<()> {
             .with_min_inner_size([1180.0 * ZOOM, 760.0 * ZOOM])
             .with_decorations(false)
             .with_transparent(true)
-            .with_app_id("spotdl-buddy")
+            .with_app_id("io.github.fabox_os.SpotDLBuddy")
             .with_icon(eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))?)
             .with_title("SpotDL Buddy"),
         ..Default::default()
