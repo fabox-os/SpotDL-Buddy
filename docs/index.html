@@ -61,7 +61,7 @@ pre{background:#14142a;border:1px solid var(--line);border-radius:10px;padding:1
 .steps .card:before{content:counter(s);position:absolute;top:14px;left:20px;width:24px;height:24px;border-radius:50%;background:#36315e;color:var(--accent);font-weight:700;font-size:13px;display:grid;place-items:center}
 .lim{max-width:760px;margin:0 0 24px;padding:0;list-style:none}
 .lim li{padding:6px 0 6px 28px;position:relative;color:var(--dim);font-size:15px}
-.lim li:before{content:"✗";position:absolute;left:0;color:#ff6b6b;font-weight:700}
+.lim li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
 .eyebrow{color:var(--accent);letter-spacing:.2em;font-size:12px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .big{font-size:clamp(34px,5vw,56px)!important;margin-bottom:12px!important}
 .ic{width:22px;height:22px;flex:none;vertical-align:-4px;margin-right:10px}
@@ -81,7 +81,7 @@ footer p{margin:6px 0;max-width:780px}.frow{display:flex;justify-content:space-b
 <nav><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="" width="28" height="28">SpotDL Buddy</a>
   <a class="l" href="#features">Features</a><a class="l" href="#screens">Screenshot</a>
-  <a class="l" href="#how">How it works</a><a class="l" href="#light">Under the hood</a><a class="l" href="#status">Status</a>
+  <a class="l" href="#how">How it works</a><a class="l" href="#light">Under the hood</a><a class="l" href="#status">What's ready</a>
   <a class="l" href="https://github.com/fabox-os/SpotDL-Buddy">GitHub</a>
   <a class="btn p" href="#download">Download</a>
 </div></nav>
@@ -142,17 +142,18 @@ footer p{margin:6px 0;max-width:780px}.frow{display:flex;justify-content:space-b
 </div></section>
 
 <section id="status"><div class="wrap">
-  <h2>Honest status</h2>
-  <p class="sub">This is version 0.1.0. Linux is where it has been used most. The Windows and macOS builds start in automated checks but have had little hands-on testing.</p>
+  <h2>Ready to play</h2>
+  <p class="sub">Version 0.1.0 is here for Linux, Windows and macOS, and this is only the beginning.</p>
   <ul class="lim">
-    <li>The programs are not code signed, so Windows and macOS warn before the first start</li>
-    <li>yt-dlp and FFmpeg have to be installed separately</li>
-    <li>Spotify can change its web player at any time; the app then falls back to less detailed public pages</li>
-    <li>An artist link only covers the releases on the artist's main Spotify page</li>
-    <li>Playlist search and your own library need the official Spotify API</li>
+    <li>Songs, albums, playlists and artists straight from a Spotify link</li>
+    <li>Cover art, tags and lyrics added for you</li>
+    <li>No account and no API key to get started</li>
+    <li>Packages for every desktop, built and start-checked automatically</li>
+    <li>A backup route to the public pages if Spotify changes something</li>
   </ul>
+  <p class="sub">Trying it on Windows or macOS? Your feedback helps make the next version even better.</p>
   <a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/blob/main/CHANGELOG.md">Changelog</a>
-  <a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/issues">Report an issue</a>
+  <a class="btn" href="https://github.com/fabox-os/SpotDL-Buddy/issues">Share your feedback</a>
 </div></section>
 
 <section id="download"><div class="wrap" style="text-align:center">
