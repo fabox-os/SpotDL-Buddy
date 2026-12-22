@@ -26,8 +26,8 @@ and saves it with cover art, tags and lyrics. No audio is downloaded from Spotif
 | Platform | Window | State |
 |---|---|---|
 | Linux | egui | Works |
-| Windows (64-bit) | egui | Cross-compiled and tried under Wine; not yet tested on real Windows |
-| macOS 13+ | SwiftUI | Source only; not yet compiled on a Mac |
+| Windows (64-bit) | egui | Builds and starts on Windows in CI; downloading not yet tried there |
+| macOS 13+ (Apple silicon and Intel) | SwiftUI | Builds and starts in CI; features not yet tried by hand |
 
 Downloads are on the [releases page](https://github.com/fabox-os/SpotDL-Buddy/releases/latest):
 `.deb`, `.rpm` and `.AppImage` for Linux, a `.zip` for Windows and a `.dmg` for macOS. The programs are not signed,
