@@ -57,6 +57,7 @@ assets = [
     ["target/release/spotdl", "usr/bin/spotdl-buddy", "755"],
     ["packaging/spotdl-buddy.desktop", "usr/share/applications/spotdl-buddy.desktop", "644"],
     ["assets/icon.png", "usr/share/icons/hicolor/512x512/apps/spotdl-buddy.png", "644"],
+    ["packaging/spotdl-buddy.appdata.xml", "usr/share/metainfo/spotdl-buddy.appdata.xml", "644"],
     ["README.md", "usr/share/doc/spotdl-buddy/README.md", "644"],
     ["assets/LICENSE-Lato.txt", "usr/share/doc/spotdl-buddy/LICENSE-Lato.txt", "644"],
 ]
@@ -68,6 +69,7 @@ assets = [
     { source = "target/release/spotdl", dest = "/usr/bin/spotdl-buddy", mode = "755" },
     { source = "packaging/spotdl-buddy.desktop", dest = "/usr/share/applications/spotdl-buddy.desktop", mode = "644" },
     { source = "assets/icon.png", dest = "/usr/share/icons/hicolor/512x512/apps/spotdl-buddy.png", mode = "644" },
+    { source = "packaging/spotdl-buddy.appdata.xml", dest = "/usr/share/metainfo/spotdl-buddy.appdata.xml", mode = "644" },
     { source = "README.md", dest = "/usr/share/doc/spotdl-buddy/README.md", mode = "644", doc = true },
     { source = "LICENSE", dest = "/usr/share/licenses/spotdl-buddy/LICENSE", mode = "644" },
     { source = "assets/LICENSE-Lato.txt", dest = "/usr/share/licenses/spotdl-buddy/LICENSE-Lato.txt", mode = "644" },

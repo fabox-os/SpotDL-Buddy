@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-22.04 # an older system, so the programs also start on newer ones
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev desktop-file-utils
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev desktop-file-utils appstream
       - run: cargo test --release
       - run: cargo build --release
       - run: cargo install --locked cargo-deb cargo-generate-rpm
@@ -76,7 +76,7 @@ jobs:
           else { Write-Host "the window stayed open"; Stop-Process $window }
 
   macos:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.fabox_os.SpotDLBuddy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>SpotDL Buddy</name>
+  <summary>Download your music with cover art, tags and lyrics</summary>
+  <developer id="io.github.fabox_os">
+    <name>fabox-os</name>
+  </developer>
+  <description>
+    <p>Paste a Spotify link or search for a song. SpotDL Buddy reads its details from Spotify, finds the audio on
+    YouTube, and saves it with cover art, tags and lyrics.</p>
+    <p>It is a Rust port of spotDL with a native window and a command line.</p>
+  </description>
+  <launchable type="desktop-id">spotdl-buddy.desktop</launchable>
+  <url type="homepage">https://github.com/fabox-os/SpotDL-Buddy</url>
+  <url type="bugtracker">https://github.com/fabox-os/SpotDL-Buddy/issues</url>
+  <provides>
+    <binary>spotdl-buddy</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-22"/>
+  </releases>
+</component>
