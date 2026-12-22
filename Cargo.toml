@@ -1,0 +1,43 @@
+[package]
+name = "spotdl"
+version = "4.6.0"
+edition = "2021"
+license = "GPL-3.0-only"
+default-run = "spotdl"
+
+[features]
+default = ["gui"]
+# the egui window; the macOS app has its own SwiftUI one and builds without it
+gui = ["dep:eframe", "dep:egui_extras", "dep:image", "dep:rfd"]
+
+[[bin]]
+name = "spotdl-gui"
+path = "src/bin/spotdl-gui.rs"
+required-features = ["gui"]
+
+[dependencies]
+eframe = { version = "0.31", optional = true }
+egui_extras = { version = "0.31", features = ["http", "image"], optional = true }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"], optional = true }
+rfd = { version = "0.15", optional = true }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "2", features = ["json"] }
+id3 = "1"
+lofty = "0.22"
+mp4ameta = "0.11"
+scraper = "0.22"
+regex = "1"
+deunicode = "1"
+kakasi = "0.1"
+shlex = "1"
+base64 = "0.22"
+open = "5"
+dirs = "6"
+sys-locale = "0.3"
+anyhow = "1"
+log = "0.4"
+urlencoding = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+ctrlc = "3"
