@@ -13,6 +13,24 @@ Paste a Spotify link or search for a song. SpotDL Buddy reads its details from S
 and saves it with cover art, tags and lyrics. No audio is downloaded from Spotify, and no web server is run.
 
 <p align="center">
+  <a href="https://github.com/fabox-os/SpotDL-Buddy/actions/workflows/ci.yml"><img src="https://github.com/fabox-os/SpotDL-Buddy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/fabox-os/SpotDL-Buddy/releases/latest"><img src="https://img.shields.io/github/v/release/fabox-os/SpotDL-Buddy?label=release&color=orange" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
+  <a href="https://rustup.rs"><img src="https://img.shields.io/badge/rust-1.90%2B-b7410e?logo=rust" alt="Rust 1.90 or newer"></a>
+  <a href="#platforms"><img src="https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-555" alt="Platforms: Linux, macOS, Windows"></a>
+  <a href="#languages"><img src="https://img.shields.io/badge/languages-10-34406b" alt="10 languages"></a>
+</p>
+
+<p align="center">
+  <a href="https://fabox-os.github.io/SpotDL-Buddy/">Website</a> •
+  <a href="https://github.com/fabox-os/SpotDL-Buddy/releases/latest">Download</a> •
+  <a href="#features">Features</a> •
+  <a href="#platforms">Platforms</a> •
+  <a href="#build-and-run">Build from source</a> •
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
   <img src="assets/screenshot.png" alt="SpotDL Buddy searching for songs, with 71 results listed" width="800">
 </p>
 
@@ -40,7 +58,7 @@ yt-dlp and FFmpeg still need to be installed, as listed below.
 
 ## Requirements
 
-- [Rust](https://rustup.rs)
+- [Rust](https://rustup.rs) 1.90 or newer
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp), 2026.10.21 or newer (older versions get "403 Forbidden" from YouTube).
   Set `SPOTDL_YTDLP` to use a copy that is not on `PATH`.
 - FFmpeg (`--download-ffmpeg` installs one). The play button on Linux and Windows also needs `ffplay`,

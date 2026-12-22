@@ -5,6 +5,7 @@ authors = ["fabox-os"]
 description = "Download your Spotify songs and playlists with cover art, tags and lyrics"
 repository = "https://github.com/fabox-os/SpotDL-Buddy"
 edition = "2021"
+rust-version = "1.90"
 license = "GPL-3.0-only"
 default-run = "spotdl"
 
