@@ -1,6 +1,9 @@
 [package]
 name = "spotdl"
-version = "4.6.0"
+version = "0.1.0"
+authors = ["fabox-os"]
+description = "Download your Spotify songs and playlists with cover art, tags and lyrics"
+repository = "https://github.com/fabox-os/SpotDL-Buddy"
 edition = "2021"
 license = "GPL-3.0-only"
 default-run = "spotdl"
@@ -41,3 +44,48 @@ log = "0.4"
 urlencoding = "2"
 zip = { version = "2", default-features = false, features = ["deflate"] }
 ctrlc = "3"
+
+[package.metadata.deb]
+name = "spotdl-buddy"
+maintainer = "fabox-os <85080530+fabox-os@users.noreply.github.com>"
+section = "sound"
+extended-description = "A Rust port of spotDL with a native window and a command line."
+license-file = ["LICENSE", "0"]
+depends = "$auto, libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, libx11-6, libx11-xcb1, libxcursor1, libxi6"
+recommends = "ffmpeg, yt-dlp"
+assets = [
+    ["target/release/spotdl", "usr/bin/spotdl-buddy", "755"],
+    ["packaging/spotdl-buddy.desktop", "usr/share/applications/spotdl-buddy.desktop", "644"],
+    ["assets/icon.png", "usr/share/icons/hicolor/512x512/apps/spotdl-buddy.png", "644"],
+    ["README.md", "usr/share/doc/spotdl-buddy/README.md", "644"],
+    ["assets/LICENSE-Lato.txt", "usr/share/doc/spotdl-buddy/LICENSE-Lato.txt", "644"],
+]
+
+[package.metadata.generate-rpm]
+name = "spotdl-buddy"
+license = "GPL-3.0-only"
+assets = [
+    { source = "target/release/spotdl", dest = "/usr/bin/spotdl-buddy", mode = "755" },
+    { source = "packaging/spotdl-buddy.desktop", dest = "/usr/share/applications/spotdl-buddy.desktop", mode = "644" },
+    { source = "assets/icon.png", dest = "/usr/share/icons/hicolor/512x512/apps/spotdl-buddy.png", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/spotdl-buddy/README.md", mode = "644", doc = true },
+    { source = "LICENSE", dest = "/usr/share/licenses/spotdl-buddy/LICENSE", mode = "644" },
+    { source = "assets/LICENSE-Lato.txt", dest = "/usr/share/licenses/spotdl-buddy/LICENSE-Lato.txt", mode = "644" },
+]
+
+# the programs load these at run time, so they are not found by looking at the binary
+[package.metadata.generate-rpm.requires]
+libxkbcommon = "*"
+libxkbcommon-x11 = "*"
+libwayland-client = "*"
+libwayland-cursor = "*"
+libwayland-egl = "*"
+libX11 = "*"
+libXcursor = "*"
+libXi = "*"
+libglvnd-glx = "*"
+libglvnd-egl = "*"
+
+[package.metadata.generate-rpm.recommends]
+"/usr/bin/ffmpeg" = "*"
+yt-dlp = "*"

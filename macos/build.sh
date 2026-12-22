@@ -7,17 +7,25 @@ command -v cargo >/dev/null || { echo "Install Rust first: https://rustup.rs" >&
 command -v swiftc >/dev/null || { echo "Install the Swift compiler: xcode-select --install" >&2; exit 1; }
 
 export MACOSX_DEPLOYMENT_TARGET=13.0
-arch="$(uname -m)"
-cargo rustc --release --lib --no-default-features --crate-type staticlib
+version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+# this Mac's processor, or both with UNIVERSAL=1
+arches="$(uname -m)"
+[ -z "${UNIVERSAL:-}" ] || arches="arm64 x86_64"
 
 app="dist/SpotDL Buddy.app"
 rm -rf "dist/SpotDL Buddy.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos13.0" \
-    -import-objc-header macos/bridge.h macos/Sources/*.swift \
-    target/release/libspotdl.a -liconv \
-    -framework Security -framework CoreFoundation -framework SystemConfiguration \
-    -o "$app/Contents/MacOS/SpotDL Buddy"
+built="$(mktemp -d)"
+for arch in $arches; do
+    target="$(echo "$arch" | sed 's/arm64/aarch64/')-apple-darwin"
+    cargo rustc --release --lib --no-default-features --crate-type staticlib --target "$target"
+    swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos13.0" \
+        -import-objc-header macos/bridge.h macos/Sources/*.swift \
+        "target/$target/release/libspotdl.a" -liconv \
+        -framework Security -framework CoreFoundation -framework SystemConfiguration \
+        -o "$built/$arch"
+done
+lipo -create "$built"/* -output "$app/Contents/MacOS/SpotDL Buddy"
 
 icons="$(mktemp -d)/spotdl.iconset"
 mkdir -p "$icons"
@@ -37,10 +45,19 @@ cat > "$app/Contents/Info.plist" <<END
     <key>CFBundleExecutable</key><string>SpotDL Buddy</string>
     <key>CFBundleIconFile</key><string>spotdl</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>4.6.0</string>
-    <key>CFBundleVersion</key><string>4.6.0</string>
+    <key>CFBundleShortVersionString</key><string>$version</string>
+    <key>CFBundleVersion</key><string>$version</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
 </dict></plist>
 END
+cp README.md LICENSE assets/LICENSE-Lato.txt "$app/Contents/Resources/"
 codesign --force --sign - "$app"
 echo "Built $PWD/$app"
+
+# a disk image to drag the app out of
+kind=universal
+[ -n "${UNIVERSAL:-}" ] || kind="$(uname -m)"
+staging="$(mktemp -d)"
+cp -R "$app" "$staging/"
+ln -s /Applications "$staging/Applications"
+hdiutil create -volname "SpotDL Buddy" -srcfolder "$staging" -ov -format UDZO "dist/spotdl-buddy-$version-macos-$kind.dmg"

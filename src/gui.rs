@@ -989,13 +989,20 @@ impl eframe::App for App {
 }
 
 pub fn run(settings: Settings) -> Result<()> {
+    // opened from a menu the app starts in the home folder or the root: save songs with the music instead
+    let here = std::env::current_dir().ok();
+    if here == dirs::home_dir() || here.as_deref() == Some(std::path::Path::new("/")) {
+        if let Some(music) = dirs::audio_dir() {
+            let _ = std::env::set_current_dir(music);
+        }
+    }
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1416.0 * ZOOM, 1111.0 * ZOOM])
             .with_min_inner_size([1180.0 * ZOOM, 760.0 * ZOOM])
             .with_decorations(false)
             .with_transparent(true)
-            .with_app_id("spotdl")
+            .with_app_id("spotdl-buddy")
             .with_icon(eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))?)
             .with_title("SpotDL Buddy"),
         ..Default::default()

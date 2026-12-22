@@ -1,0 +1,123 @@
+# Builds every package. A tag such as 0.1.0 also publishes them as a release.
+name: release
+
+on:
+  push:
+    tags: ["[0-9]*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04 # an older system, so the programs also start on newer ones
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev desktop-file-utils
+      - run: cargo test --release
+      - run: cargo build --release
+      - run: cargo install --locked cargo-deb cargo-generate-rpm
+      - name: deb and rpm
+        run: |
+          mkdir -p dist
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          desktop-file-validate packaging/spotdl-buddy.desktop
+          cargo deb --no-build -o "dist/spotdl-buddy-$version-linux-amd64.deb"
+          cargo generate-rpm -o "dist/spotdl-buddy-$version-linux-x86_64.rpm"
+      - name: AppImage
+        run: |
+          curl -fsSL -o /tmp/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+          APPIMAGETOOL=/tmp/appimagetool ./packaging/appimage.sh
+      - name: Install and start each package
+        run: |
+          dist/*.AppImage --appimage-extract-and-run --version
+          sudo apt-get install -y ./dist/*.deb
+          spotdl-buddy --version
+          docker run --rm -v "$PWD/dist:/dist:ro" fedora:latest sh -c 'dnf install -y /dist/*.rpm && spotdl-buddy --version'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/*.AppImage
+
+  windows:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64
+      - run: rustup target add x86_64-pc-windows-gnu
+      - run: ./package-windows.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dist/*.zip
+
+  windows-check:
+    needs: windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+      - name: Start the programs on real Windows
+        shell: pwsh
+        run: |
+          Expand-Archive *.zip -DestinationPath out
+          $folder = (Get-ChildItem out -Directory)[0].FullName
+          & "$folder\spotdl-buddy-cli.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $window = Start-Process "$folder\SpotDL Buddy.exe" -PassThru
+          Start-Sleep 15
+          if ($window.HasExited) { Write-Host "::warning::the window closed by itself (exit $($window.ExitCode))" }
+          else { Write-Host "the window stayed open"; Stop-Process $window }
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: UNIVERSAL=1 ./macos/build.sh
+      - name: Start the app and take a picture of it
+        run: |
+          "dist/SpotDL Buddy.app/Contents/MacOS/SpotDL Buddy" > app.log 2>&1 &
+          pid=$!
+          open -a "$PWD/dist/SpotDL Buddy.app" || true
+          sleep 20
+          kill -0 $pid || { cat app.log; exit 1; }
+          screencapture -x screen.png || true
+          kill $pid
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/*.dmg
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: macos-screen
+          path: screen.png
+          if-no-files-found: ignore
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows, windows-check, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "{linux,windows,macos}"
+          path: dist
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS)
+          awk -v v="$GITHUB_REF_NAME" '/^## /{on = index($0, "[" v "]") > 0; next} on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "SpotDL Buddy $GITHUB_REF_NAME" --notes-file notes.md

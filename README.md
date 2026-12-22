@@ -29,7 +29,10 @@ and saves it with cover art, tags and lyrics. No audio is downloaded from Spotif
 | Windows (64-bit) | egui | Cross-compiled and tried under Wine; not yet tested on real Windows |
 | macOS 13+ | SwiftUI | Source only; not yet compiled on a Mac |
 
-There are no ready-made downloads yet: build it from source.
+Downloads are on the [releases page](https://github.com/fabox-os/SpotDL-Buddy/releases/latest):
+`.deb`, `.rpm` and `.AppImage` for Linux, a `.zip` for Windows and a `.dmg` for macOS. The programs are not signed,
+so Windows and macOS warn before the first start (on macOS: **System Settings → Privacy & Security → Open Anyway**).
+yt-dlp and FFmpeg still need to be installed, as listed below.
 
 ## Requirements
 
@@ -113,7 +116,36 @@ Command line output and log messages are in English.
 ## License and credits
 
 SpotDL Buddy is released under the [GNU GPL v3.0](LICENSE). It is a port of
-[spotDL](https://github.com/spotDL/spotify-downloader), which is [MIT licensed](LICENSE-spotDL.txt).
+[spotDL](https://github.com/spotDL/spotify-downloader), which is MIT licensed; its notice is below.
 The bundled Lato font is under the [SIL Open Font License](assets/LICENSE-Lato.txt).
 
 SpotDL Buddy is not affiliated with Spotify or YouTube. Download only music you have the right to download.
+
+<details>
+<summary>spotDL license (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2021 spotDL Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>

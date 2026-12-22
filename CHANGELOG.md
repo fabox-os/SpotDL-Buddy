@@ -3,7 +3,7 @@
 All notable changes to SpotDL Buddy are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [4.6.0] - Unreleased
+## [0.1.0] - 2026-12-22
 
 First version of SpotDL Buddy, ported to Rust from spotDL 4.6.0.
 
@@ -14,8 +14,8 @@ First version of SpotDL Buddy, ported to Rust from spotDL 4.6.0.
 - Search that lists Spotify matches and YouTube songs and videos together
 - Play button and favourites
 - Ten interface languages, detected from the system or chosen in Settings
-- App icon, a Linux launcher installer and a Windows packaging script
-- SwiftUI front end for macOS (not yet compiled on a Mac)
+- App icon and packages: `.deb`, `.rpm` and AppImage for Linux, a zip for Windows, a `.dmg` for macOS
+- SwiftUI front end for macOS
 
 ### Changed
 
