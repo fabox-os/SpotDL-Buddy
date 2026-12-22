@@ -1,76 +1,119 @@
-# SpotDL Buddy
+<p align="center">
+  <img src="assets/icon.png" alt="SpotDL Buddy icon" width="160">
+</p>
 
-A Rust port of spotDL.
+<h1 align="center">SpotDL Buddy</h1>
 
-A native desktop app (egui) and command line tool. It does not run a web server.
+<p align="center">
+  Your music's new best friend. A Rust port of <a href="https://github.com/spotDL/spotify-downloader">spotDL</a>
+  with a native desktop window and a command line.
+</p>
+
+Paste a Spotify link or search for a song. SpotDL Buddy reads its details from Spotify, finds the audio on YouTube,
+and saves it with cover art, tags and lyrics. No audio is downloaded from Spotify, and no web server is run.
+
+## Features
+
+- Songs, albums, playlists and artists from Spotify links, or plain text search with Spotify and YouTube results
+- No Spotify API key needed (your own can be used with `--use-official-api`)
+- MP3, FLAC, OGG, Opus, M4A and WAV, with metadata, cover art and lyrics
+- Play a song before downloading it, and keep favourites
+- `download`, `save`, `sync`, `meta` and `url` operations, `.spotdl` files and M3U playlists
+- Ten languages: English, Português, Español, Français, Nederlands, Norsk, 中文, 日本語, 한국어 and Русский
+
+## Platforms
+
+| Platform | Window | State |
+|---|---|---|
+| Linux | egui | Works |
+| Windows (64-bit) | egui | Cross-compiled and tried under Wine; not yet tested on real Windows |
+| macOS 13+ | SwiftUI | Source only; not yet compiled on a Mac |
+
+There are no ready-made downloads yet: build it from source.
+
+## Requirements
+
+- [Rust](https://rustup.rs)
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp), 2026.10.21 or newer (older versions get "403 Forbidden" from YouTube).
+  Set `SPOTDL_YTDLP` to use a copy that is not on `PATH`.
+- FFmpeg (`--download-ffmpeg` installs one). The play button on Linux and Windows also needs `ffplay`,
+  which comes with a system FFmpeg.
+- [Deno](https://deno.com) is recommended for YouTube (`--download-deno`).
+- For Chinese, Japanese and Korean on Linux, a font such as `fonts-noto-cjk`.
+
+## Build and run
+
+### Linux
 
 ```bash
+git clone https://github.com/fabox-os/SpotDL-Buddy
+cd SpotDL-Buddy
 cargo run --release
 ```
 
-The binary is `target/release/spotdl`. Without arguments it opens the window; with arguments it works like the
-Python command line (`spotdl download <query>`, `save`, `sync`, `meta`, `url`).
+`./install-linux.sh` adds SpotDL Buddy, with its icon, to the application menu. Songs downloaded from the menu entry
+go to your Music folder.
 
-## Linux launcher
+### Windows
 
-`./install-linux.sh` adds SpotDL Buddy, with its icon, to the application menu.
-
-## macOS
-
-The Mac app has a native SwiftUI window (`macos/Sources`) on the same Rust code, which it calls through
-`src/bridge.rs`. It must be built on a Mac (macOS 13 or newer), with Rust and the Xcode command line tools:
-
-```bash
-./macos/build.sh
-```
-
-The result is `dist/SpotDL Buddy.app`. Install `yt-dlp` and FFmpeg first, for example `brew install yt-dlp ffmpeg deno`.
-
-## Windows
-
-`SpotDL Buddy.exe` opens the window; `spotdl-buddy-cli.exe` is the command line (and opens the window too when started without
-arguments). Before downloading, install yt-dlp and FFmpeg, for example:
+Install the helpers on the Windows computer:
 
 ```powershell
 winget install yt-dlp.yt-dlp Gyan.FFmpeg DenoLand.Deno
 ```
 
-To build the package on Linux (needs the `x86_64-pc-windows-gnu` Rust target and MinGW-w64):
+The package is built on Linux (needs the `x86_64-pc-windows-gnu` Rust target and MinGW-w64):
 
 ```bash
 ./package-windows.sh
 ```
 
+It writes a zip to `dist/` with `SpotDL Buddy.exe` (the window) and `spotdl-buddy-cli.exe` (the command line).
+
+### macOS
+
+The Mac app has its own SwiftUI window (`macos/Sources`) on the same Rust code, which it calls through
+`src/bridge.rs`. On a Mac with the Xcode command line tools:
+
+```bash
+brew install yt-dlp ffmpeg deno
+./macos/build.sh
+```
+
+The result is `dist/SpotDL Buddy.app`.
+
+## Command line
+
+Without arguments the window opens. The command is still called `spotdl`:
+
+```bash
+cargo run --release -- download "https://open.spotify.com/album/4LH4d3cOWNNsVw41Gqt2kv"
+cargo run --release -- save "rick astley - never gonna give you up" --save-file song.spotdl
+cargo run --release -- --help
+```
+
+The built program is `target/release/spotdl`.
+
 ## Languages
 
-The window is in English, European Portuguese, Spanish, French, Dutch, Norwegian (Bokmål), Simplified Chinese,
-Japanese, Korean or Russian. It follows the system language (English for any other), or the one picked under
-Settings → Language, which is saved to `config.json` at once. `--language <code>` overrides it for one run.
-Command line output and log messages stay in English.
+The window follows the system language (English for any other), or the one picked under **Settings → Language**.
+`--language <code>` overrides it for one run. Portuguese is European, Norwegian is Bokmål and Chinese is Simplified.
+Command line output and log messages are in English.
 
-Chinese, Japanese and Korean need a system font, such as `fonts-noto-cjk` on Linux.
-
-## Requirements
-
-- A recent `yt-dlp` (2026.10.21 or newer). Older versions get HTTP 403 from YouTube.
-  Set `SPOTDL_YTDLP` to use a copy that is not on `PATH`.
-- FFmpeg (`--download-ffmpeg` installs one). The play button also needs `ffplay`, which comes with a system FFmpeg.
-- Deno is recommended for YouTube (`--download-deno`).
-
-## Differences from the Python version
+## Differences from spotDL
 
 - No `web` operation and no `--profile`.
-- Without an API key, Spotify data comes from the web player's private queries, as in the Python version. Spotify can
-  change them at any time; the app then falls back to the public embed pages (less metadata) and YouTube Music search.
+- Without an API key, Spotify data comes from the web player's private queries. Spotify can change them at any time;
+  the app then falls back to the public embed pages (less detail) and YouTube Music search.
   The query ids are in `src/webplayer.rs`.
-- Without an API key there is no ISRC or genre, an artist link covers only the releases on the artist's overview page,
+- Without an API key there is no ISRC or genre, an artist link covers only the releases on the artist's main page,
   and `playlist:` searches and your own library need `--use-official-api` (with `--user-auth` for the library).
 - `--user-auth` receives Spotify's sign-in answer on `127.0.0.1:9900`, only while signing in.
 
-The bundled Lato font is under the SIL Open Font License (`assets/LICENSE-Lato.txt`).
+## License and credits
 
-## License
+SpotDL Buddy is released under the [GNU GPL v3.0](LICENSE). It is a port of
+[spotDL](https://github.com/spotDL/spotify-downloader), which is [MIT licensed](LICENSE-spotDL.txt).
+The bundled Lato font is under the [SIL Open Font License](assets/LICENSE-Lato.txt).
 
-SpotDL Buddy is released under the GNU GPL v3.0 (`LICENSE`). It is a port of
-[spotDL](https://github.com/spotDL/spotify-downloader), which is MIT licensed (`LICENSE-spotDL.txt`).
-Download only music you have the right to download.
+SpotDL Buddy is not affiliated with Spotify or YouTube. Download only music you have the right to download.
