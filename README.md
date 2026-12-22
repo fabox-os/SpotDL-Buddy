@@ -22,6 +22,10 @@ and saves it with cover art, tags and lyrics. No audio is downloaded from Spotif
 </p>
 
 <p align="center">
+  <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
+</p>
+
+<p align="center">
   <a href="https://fabox-os.github.io/SpotDL-Buddy/">Website</a> •
   <a href="https://github.com/fabox-os/SpotDL-Buddy/releases/latest">Download</a> •
   <a href="#features">Features</a> •
